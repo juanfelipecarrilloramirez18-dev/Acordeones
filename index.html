@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcordeonesVIP · Luthiers del Vallenato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============ VARIABLES ============ */
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --crimson: #7a0f35;
+      --crimson-deep: #4e0820;
+      --cream: #faf6ee;
+      --dark: #1a0a12;
+      --text: #3a2030;
+      --muted: #8a7080;
+      --white: #ffffff;
+      --badge-bg: #ff3b3b;
+    }
+
+    /* ============ RESET ============ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ============ TOPBAR URGENCIA ============ */
+    .topbar {
+      background: var(--crimson-deep);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 8px 20px;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 100;
+    }
+    .topbar span { color: #fff; font-weight: 600; }
+
+    /* ============ NAVBAR ============ */
+    nav {
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .nav-logo em { font-style: italic; color: var(--gold-light); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-trust {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .cart-bubble {
+      position: relative;
+      background: var(--crimson);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      letter-spacing: 1px;
+      border: none;
+      transition: background 0.2s;
+    }
+    .cart-bubble:hover { background: var(--gold); color: var(--dark); }
+    #cantidad-carrito {
+      background: var(--badge-bg);
+      color: #fff;
+      border-radius: 50%;
+      padding: 1px 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      background: linear-gradient(135deg, var(--crimson-deep) 0%, #2a0820 50%, #1a0510 100%);
+      color: var(--white);
+      padding: 80px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-sub {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      margin-bottom: 36px;
+      position: relative;
+    }
+
+    /* ============ AUTORIDAD BADGES ============ */
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      position: relative;
+      margin-top: 20px;
+    }
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .trust-icon { font-size: 1.6rem; }
+    .trust-label {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* ============ FILTROS ============ */
+    .filtros-bar {
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .filtros-bar label {
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-right: 10px;
+    }
+    #categoria {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--gold);
+      color: var(--white);
+      padding: 8px 16px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.85rem;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    #categoria option { background: var(--dark); color: var(--white); }
+
+    .promo-tag {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 6px 16px;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 2px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* ============ LAYOUT PRINCIPAL ============ */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 30px;
+      padding: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    /* ============ GRID PRODUCTOS ============ */
+    #productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .producto {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .producto:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(122,15,53,0.18);
+    }
+
+    .producto-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      padding: 4px 10px;
+      text-transform: uppercase;
+      z-index: 2;
+      border-radius: 2px;
+    }
+    .producto-badge.pro { background: var(--gold); color: var(--dark); }
+
+    .producto img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .producto:hover img { transform: scale(1.04); }
+
+    .producto-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .producto-nombre {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .producto-cat {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .producto-precio {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .producto-social-proof {
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .producto-urgencia {
+      font-size: 0.68rem;
+      color: var(--badge-bg);
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .btn-agregar {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      border-radius: 2px;
+      width: 100%;
+      margin-top: auto;
+    }
+    .btn-agregar:hover { background: var(--crimson-deep); }
+    .btn-agregar:active { transform: scale(0.97); }
+
+    /* ============ CARRITO SIDEBAR ============ */
+    .carrito-sidebar {
+      background: var(--white);
+      border-radius: 4px;
+      border-top: 4px solid var(--gold);
+      padding: 24px;
+      position: sticky;
+      top: 80px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+    }
+
+    .carrito-sidebar h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--dark);
+      border-bottom: 1px solid #eee;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    #lista-carrito {
+      list-style: none;
+      min-height: 60px;
+    }
+    #lista-carrito li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      padding: 8px 0;
+      border-bottom: 1px dashed #eee;
+      color: var(--text);
+    }
+    #lista-carrito li .item-precio {
+      color: var(--crimson);
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .carrito-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      padding: 20px 0;
+    }
+
+    .carrito-total-box {
+      background: var(--cream);
+      border-radius: 4px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+    .carrito-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .carrito-total-row.main {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      border-top: 1px solid #ddd;
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+    #total-text { color: var(--crimson); }
+
+    .carrito-garantia {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-align: center;
+      margin: 8px 0 16px;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 8px;
+    }
+    .btn-whatsapp:hover { background: #1da851; }
+
+    .btn-vaciar {
+      width: 100%;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #ddd;
+      padding: 9px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-vaciar:hover { border-color: var(--crimson); color: var(--crimson); }
+
+    .trust-seals {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+    }
+    .seal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .seal-icon { font-size: 1.2rem; }
+    .seal-text { font-size: 0.58rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+
+    /* ============ SECCIÓN AUTORIDAD ============ */
+    .autoridad-strip {
+      background: var(--dark);
+      color: var(--white);
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .autoridad-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .autoridad-strip p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+    }
+    .stats-grid {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    /* ============ TESTIMONIOS ============ */
+    .testimonios {
+      padding: 60px 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .testimonios h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .testimonios-eyebrow {
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 40px;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .testi-card {
+      background: var(--white);
+      border-radius: 4px;
+      padding: 24px;
+      border-left: 3px solid var(--gold);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .testi-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 10px; }
+    .testi-text {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+    .testi-author {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .testi-badge {
+      display: inline-block;
+      background: var(--cream);
+      color: var(--crimson);
+      font-size: 0.6rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* ============ RECOMENDADOS ============ */
+    .seccion {
+      padding: 60px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .seccion-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .seccion-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--dark);
+    }
+    .seccion-tag {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.12);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    #recomendados, #top-elo {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .mini-card:hover { transform: translateY(-3px); }
+    .mini-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+    }
+    .mini-card-body { padding: 12px; }
+    .mini-card-nombre {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      color: var(--dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .mini-card-score {
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    /* ============ DUELO ============ */
+    .duelo-section {
+      background: linear-gradient(135deg, var(--crimson-deep), #0f0010);
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .duelo-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .duelo-sub {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 40px;
+    }
+    #duelo-container {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .duelo-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 4px;
+      padding: 30px 24px;
+      flex: 1;
+      min-width: 220px;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transition: background 0.2s;
+    }
+    .duelo-card:hover { background: rgba(201,168,76,0.08); }
+    .duelo-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    .duelo-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--white);
+      text-align: center;
+    }
+    .duelo-vs {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-style: italic;
+      color: var(--gold);
+      align-self: center;
+      flex-shrink: 0;
+    }
+    .btn-elegir {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 10px 24px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      font-weight: 600;
+    }
+    .btn-elegir:hover { background: var(--gold-light); }
+    .btn-elegir:active { transform: scale(0.96); }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+    footer strong { color: var(--gold); }
+
+    /* ============ TOAST ============ */
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--dark);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 14px 22px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 900px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .carrito-sidebar {
+        position: static;
+        order: -1;
+      }
+      nav { padding: 12px 20px; }
+      .hero { padding: 50px 20px 40px; }
+      .filtros-bar { padding: 12px 20px; }
+      .seccion { padding: 40px 20px; }
+      .stats-grid { gap: 30px; }
+      .duelo-section { padding: 40px 20px; }
+      .testimonios { padding: 40px 20px; }
+      .autoridad-strip { padding: 40px 20px; }
+      .duelo-vs { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR URGENCIA -->
+<div class="topbar">
+  🔥 <span>OFERTA LIMITADA:</span> Envío gratis a todo Colombia en compras sobre $500.000 · Quedan <span id="contador-stock">7</span> unidades profesionales disponibles
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Acordeones<em>VIP</em></div>
+  <div class="nav-right">
+    <span class="nav-trust">Desde 1987 · Valledupar</span>
+    <button class="cart-bubble" onclick="scrollCarrito()">🛒 Carrito <span id="cantidad-carrito">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eyebrow">✦ Luthiers certificados del Caribe colombiano ✦</p>
+  <h1>El acordeón que merece<br><em>tu música</em></h1>
+  <p class="hero-sub">Instrumentos seleccionados por los mejores juglares del Festival Vallenato</p>
+  <div class="trust-strip">
+    <div class="trust-item">
+      <span class="trust-icon">🏆</span>
+      <span class="trust-label">Avalados por campeones</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🔒</span>
+      <span class="trust-label">Compra 100% segura</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🎖️</span>
+      <span class="trust-label">+35 años de experiencia</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🚚</span>
+      <span class="trust-label">Envío nacional</span>
+    </div>
+  </div>
+</header>
+
+<!-- FILTROS -->
+<div class="filtros-bar">
+  <div>
+    <label>Categoría:</label>
+    <select id="categoria">
+      <option value="todos">Todos los acordeones</option>
+      <option value="profesional">Profesional</option>
+      <option value="estudio">Estudio</option>
+    </select>
+  </div>
+  <div class="promo-tag">⚡ Financiamiento disponible</div>
+</div>
+
+<!-- MAIN: PRODUCTOS + CARRITO -->
+<div class="main-layout">
+  <section id="productos"></section>
+
+  <aside class="carrito-sidebar" id="carrito-aside">
+    <h2>🛒 Tu selección</h2>
+    <ul id="lista-carrito">
+      <li class="carrito-empty" style="border:none;">Tu carrito está vacío</li>
+    </ul>
+    <div class="carrito-total-box">
+      <div class="carrito-total-row">
+        <span>Subtotal</span>
+        <span id="total-text">$0</span>
+      </div>
+      <div class="carrito-total-row">
+        <span>Envío</span>
+        <span style="color:#25D366">Gratis ✓</span>
+      </div>
+      <div class="carrito-total-row main">
+        <span>Total</span>
+        <span id="total-text-main">$0</span>
+      </div>
+    </div>
+    <p class="carrito-garantia">🔒 Pago seguro · Garantía 12 meses · Devolución 30 días</p>
+    <button class="btn-whatsapp" id="btn-whatsapp">💬 Finalizar por WhatsApp</button>
+    <button class="btn-vaciar" id="btn-vaciar">Vaciar carrito</button>
+    <div class="trust-seals">
+      <div class="seal"><span class="seal-icon">🛡️</span><span class="seal-text">Garantía</span></div>
+      <div class="seal"><span class="seal-icon">🔐</span><span class="seal-text">SSL</span></div>
+      <div class="seal"><span class="seal-icon">↩️</span><span class="seal-text">Devolucion</span></div>
+    </div>
+  </aside>
+</div>
+
+<!-- AUTORIDAD ESTADÍSTICAS -->
+<div class="autoridad-strip">
+  <h2>La tienda de referencia del vallenato</h2>
+  <p>Confianza que se construye nota a nota, desde Valledupar al mundo</p>
+  <div class="stats-grid">
+    <div class="stat"><span class="stat-num">+1.200</span><span class="stat-label">Músicos satisfechos</span></div>
+    <div class="stat"><span class="stat-num">35+</span><span class="stat-label">Años en el mercado</span></div>
+    <div class="stat"><span class="stat-num">18</span><span class="stat-label">Campeones Festival Vallenato</span></div>
+    <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Calificación promedio</span></div>
+  </div>
+</div>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios">
+  <p class="testimonios-eyebrow">✦ Lo que dicen nuestros músicos ✦</p>
+  <h2>Palabras de los juglares</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"El Rey Vallenato llegó perfectamente afinado. Se nota que saben lo que venden. Gané el regional con este instrumento."</p>
+      <div class="testi-author">Carlos Orozco · Valledupar</div>
+      <span class="testi-badge">Compra verificada</span>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Llevaba años buscando un Corona III en buenas condiciones. Aquí lo encontré, con garantía y todo. Servicio de primera."</p>
+      <div class="testi-author">Marisol Guerrero · Bogotá</div>
+      <span class="testi-badge">Compra verificada</span>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Mi hijo lleva 6 meses estudiando con el Compadre y la calidad del sonido ya lo distingue. Una inversión que valió la pena."</p>
+      <div class="testi-author">Julio Pérez · Barranquilla</div>
+      <span class="testi-badge">Compra verificada</span>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMENDADOS -->
+<section class="seccion">
+  <div class="seccion-header">
+    <h2>🌟 Recomendados</h2>
+    <span class="seccion-tag">Mejor valorados</span>
+  </div>
+  <div id="recomendados"></div>
+</section>
+
+<!-- TOP ELO -->
+<section class="seccion" style="padding-top:0;">
+  <div class="seccion-header">
+    <h2>🏅 Ranking de la comunidad</h2>
+    <span class="seccion-tag">Votado por músicos</span>
+  </div>
+  <div id="top-elo"></div>
+</section>
+
+<!-- DUELO -->
+<section class="duelo-section">
+  <h2>⚔️ Duelo de acordeones</h2>
+  <p class="duelo-sub">Vota por tu favorito y ayuda a construir el ranking</p>
+  <div id="duelo-container"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>AcordeonesVIP</strong> · Valledupar, Colombia · NIT 900.123.456-7 · Todos los derechos reservados 2025</p>
+  <p style="margin-top:8px;">Pago seguro · Garantía oficial · Envíos nacionales</p>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+  /* ============ DATA ============ */
+  const productos = [
+    {id:1, nombre:"Acordeón Rey Vallenato", precio:3750000, categoria:"profesional", imagen:"https://ortizo.com.co/cdn/shop/files/PO7562.jpg", social:"12 personas lo vieron hoy", stock:3},
+    {id:2, nombre:"Acordeón Corona III", precio:5970000, categoria:"profesional", imagen:"https://ortizo.com.co/cdn/shop/files/001.jpg", social:"8 personas lo vieron hoy", stock:2},
+    {id:3, nombre:"Acordeón Emiliano Zuleta", precio:7600000, categoria:"profesional", imagen:"https://hohner.de/fileadmin/images/instruments/accordions/diatonic/corona/emiliano-zuleta-signature/emiliano-zuleta-rc_01.jpg", social:"Última unidad disponible", stock:1},
+    {id:4, nombre:"Acordeón Corona II", precio:2900000, categoria:"estudio", imagen:"https://gamamusic.com/cdn/shop/files/A5442-4.jpg", social:"5 personas lo vieron hoy", stock:6},
+    {id:5, nombre:"Acordeón Compadre", precio:2800000, categoria:"estudio", imagen:"https://taceamusic.com/cdn/shop/products/71CrceQ3ZvL._AC_SX425.jpg", social:"El más vendido este mes", stock:8}
+  ];
+
+  let carrito = new Map();
+  let ratings = {};
+  productos.forEach(p => ratings[p.id] = 1000);
+
+  const formato = new Intl.NumberFormat("es-CO", { style:"currency", currency:"COP", minimumFractionDigits:0 });
+
+  /* ============ RENDER PRODUCTOS ============ */
+  function render(lista) {
+    const cont = document.getElementById("productos");
+    cont.innerHTML = "";
+    lista.forEach(p => {
+      const isPro = p.categoria === "profesional";
+      const isLow = p.stock <= 2;
+      const div = document.createElement("div");
+      div.className = "producto";
+      div.innerHTML = `
+        ${isPro ? '<span class="producto-badge pro">Profesional</span>' : '<span class="producto-badge">Estudio</span>'}
+        <img src="${p.imagen}" onerror="this.src='https://via.placeholder.com/300x200?text=Acordeón'" loading="lazy" alt="${p.nombre}">
+        <div class="producto-body">
+          <p class="producto-cat">${p.categoria}</p>
+          <h3 class="producto-nombre">${p.nombre}</h3>
+          <p class="producto-precio">${formato.format(p.precio)}</p>
+          <p class="producto-social-proof">👁 ${p.social}</p>
+          ${isLow ? `<p class="producto-urgencia">⚠️ Solo quedan ${p.stock} disponibles</p>` : ''}
+          <button class="btn-agregar" onclick="agregar(${p.id})">Agregar al carrito</button>
+        </div>
+      `;
+      cont.appendChild(div);
+    });
+  }
+
+  /* ============ CARRITO ============ */
+  function agregar(id) {
+    const p = productos.find(x => x.id === id);
+    if (carrito.has(id)) {
+      carrito.get(id).cantidad++;
+    } else {
+      carrito.set(id, {...p, cantidad:1});
+    }
+    pintarCarrito();
+    showToast(`✓ ${p.nombre} agregado al carrito`);
+  }
+
+  function pintarCarrito() {
+    const lista = document.getElementById("lista-carrito");
+    lista.innerHTML = "";
+    let total = 0, cantidad = 0;
+
+    if (carrito.size === 0) {
+      lista.innerHTML = '<li class="carrito-empty" style="border:none;">Tu carrito está vacío</li>';
+    } else {
+      carrito.forEach(item => {
+        total += item.precio * item.cantidad;
+        cantidad += item.cantidad;
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span>${item.nombre} ×${item.cantidad}</span>
+          <span class="item-precio">${formato.format(item.precio * item.cantidad)}</span>
+        `;
+        lista.appendChild(li);
+      });
+    }
+
+    document.getElementById("total-text").textContent = formato.format(total);
+    document.getElementById("total-text-main").textContent = formato.format(total);
+    document.getElementById("cantidad-carrito").textContent = cantidad;
+  }
+
+  /* ============ WHATSAPP ============ */
+  document.getElementById("btn-whatsapp").addEventListener("click", () => {
+    if (carrito.size === 0) { showToast("Tu carrito está vacío"); return; }
+    let msg = "Hola! Quiero comprar:%0A";
+    let total = 0;
+    carrito.forEach(item => {
+      msg += `▸ ${item.nombre} x${item.cantidad} = ${formato.format(item.precio * item.cantidad)}%0A`;
+      total += item.precio * item.cantidad;
+    });
+    msg += `%0A*Total: ${formato.format(total)}*`;
+    window.open(`https://wa.me/573001234567?text=${msg}`, "_blank");
+  });
+
+  /* ============ FILTRO ============ */
+  document.getElementById("categoria").addEventListener("change", e => {
+    const v = e.target.value;
+    render(v === "todos" ? productos : productos.filter(p => p.categoria === v));
+  });
+
+  /* ============ VACIAR ============ */
+  document.getElementById("btn-vaciar").addEventListener("click", () => {
+    carrito.clear();
+    pintarCarrito();
+  });
+
+  /* ============ RECOMENDADOS ============ */
+  function renderRecomendados() {
+    const top = [...productos].sort((a,b) => ratings[b.id]-ratings[a.id]).slice(0,3);
+    const cont = document.getElementById("recomendados");
+    cont.innerHTML = "";
+    top.forEach(p => {
+      cont.innerHTML += `
+        <div class="mini-card" onclick="agregar(${p.id})">
+          <img src="${p.imagen}" onerror="this.src='https://via.placeholder.com/200x130'" alt="${p.nombre}" loading="lazy">
+          <div class="mini-card-body">
+            <div class="mini-card-nombre">${p.nombre}</div>
+            <div class="mini-card-score">★ ${ratings[p.id]} pts · ${formato.format(p.precio)}</div>
+          </div>
+        </div>`;
+    });
+  }
+
+  /* ============ TOP ELO ============ */
+  function renderTop() {
+    const orden = [...productos].sort((a,b) => ratings[b.id]-ratings[a.id]);
+    const cont = document.getElementById("top-elo");
+    cont.innerHTML = "";
+    orden.forEach((p, i) => {
+      const medals = ["🥇","🥈","🥉","4️⃣","5️⃣"];
+      cont.innerHTML += `
+        <div class="mini-card">
+          <img src="${p.imagen}" onerror="this.src='https://via.placeholder.com/200x130'" alt="${p.nombre}" loading="lazy">
+          <div class="mini-card-body">
+            <div class="mini-card-nombre">${medals[i]} ${p.nombre}</div>
+            <div class="mini-card-score">Puntuación: ${ratings[p.id]}</div>
+          </div>
+        </div>`;
+    });
+    renderRecomendados();
+  }
+
+  /* ============ DUELO ============ */
+  function votar(g, p) {
+    ratings[g] += 10;
+    ratings[p] -= 10;
+    renderTop();
+    generarDuelo();
+  }
+
+  function generarDuelo() {
+    const d = document.getElementById("duelo-container");
+    let i1 = Math.floor(Math.random() * productos.length);
+    let i2;
+    do { i2 = Math.floor(Math.random() * productos.length); } while (i1 === i2);
+    const p1 = productos[i1], p2 = productos[i2];
+    d.innerHTML = `
+      <div class="duelo-card">
+        <img src="${p1.imagen}" onerror="this.src='https://via.placeholder.com/280x150'" alt="${p1.nombre}">
+        <h3>${p1.nombre}</h3>
+        <button class="btn-elegir" onclick="votar(${p1.id},${p2.id})">👈 Elegir este</button>
+      </div>
+      <div class="duelo-vs">vs</div>
+      <div class="duelo-card">
+        <img src="${p2.imagen}" onerror="this.src='https://via.placeholder.com/280x150'" alt="${p2.nombre}">
+        <h3>${p2.nombre}</h3>
+        <button class="btn-elegir" onclick="votar(${p2.id},${p1.id})">Elegir este 👉</button>
+      </div>`;
+  }
+
+  /* ============ TOAST ============ */
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2800);
+  }
+
+  /* ============ SCROLL CARRITO ============ */
+  function scrollCarrito() {
+    document.getElementById("carrito-aside").scrollIntoView({ behavior:"smooth" });
+  }
+
+  /* ============ CONTADOR URGENCIA ============ */
+  let stockNum = 7;
+  setInterval(() => {
+    if (stockNum > 3 && Math.random() < 0.3) {
+      stockNum--;
+      document.getElementById("contador-stock").textContent = stockNum;
+    }
+  }, 8000);
+
+  /* ============ INIT ============ */
+  render(productos);
+  renderRecomendados();
+  renderTop();
+  generarDuelo();
+  pintarCarrito();
+</script>
+</body>
+</html>
